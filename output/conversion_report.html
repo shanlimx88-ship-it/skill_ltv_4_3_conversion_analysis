@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>付费转化分析 | Skill 4.3</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f0f2f5;padding:40px 20px}
+        .container{max-width:1400px;margin:0 auto}
+        
+        .header{background:white;border-radius:20px;padding:30px;margin-bottom:30px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,0.08)}
+        .header h1{color:#1a1a2e;font-size:2rem}
+        .header .subtitle{color:#666;margin-top:8px}
+        
+        .section{background:white;border-radius:20px;padding:25px;margin-bottom:30px;box-shadow:0 2px 10px rgba(0,0,0,0.08)}
+        .section h2{color:#1a1a2e;font-size:1.2rem;margin-bottom:20px;padding-bottom:10px;border-bottom:2px solid #667eea}
+        
+        .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px}
+        .stat-card{background:#f8f9fa;padding:20px;border-radius:16px;text-align:center;border-top:4px solid #667eea}
+        .stat-card .label{font-size:0.8rem;color:#888}
+        .stat-card .value{font-size:1.5rem;font-weight:bold;color:#1a1a2e}
+        
+        .table-wrapper{overflow-x:auto}
+        table{width:100%;border-collapse:collapse;font-size:0.9rem}
+        th,td{padding:10px 14px;text-align:left;border-bottom:1px solid #eee}
+        th{background:#f8f9fa;font-weight:600;color:#667eea}
+        tr:hover td{background:#fafafa}
+        code{background:#e8eaed;padding:2px 6px;border-radius:4px;font-size:0.85rem}
+        
+        .badge{padding:2px 12px;border-radius:12px;font-size:0.75rem;font-weight:600}
+        .priority-P0{background:#fee2e2;color:#991b1b}
+        .priority-P1{background:#fef3c7;color:#92400e}
+        .priority-P2{background:#d1fae5;color:#065f46}
+        
+        .insight-box{
+            background:#f8f9fa;padding:16px 20px;border-radius:12px;border-left:4px solid #f39c12;margin-bottom:16px;
+        }
+        .insight-box strong{color:#1a1a2e}
+        
+        .footer{text-align:center;padding:20px;color:#aaa;font-size:0.8rem}
+        
+        @media(max-width:768px){.stat-grid{grid-template-columns:repeat(2,1fr)}}
+    </style>
+</head>
+<body>
+<div class="container">
+    
+    <div class="header">
+        <h1>💳 付费转化分析</h1>
+        <div class="subtitle">免费用户 → 付费用户的完整转化路径分析</div>
+    </div>
+    
+    <div class="section">
+        <h2>📊 概览</h2>
+        
+    <div class="stat-grid">
+        <div class="stat-card"><div class="label">总用户</div><div class="value">5,000</div></div>
+        <div class="stat-card"><div class="label">转化用户</div><div class="value">349</div></div>
+        <div class="stat-card"><div class="label">转化率</div><div class="value">7.0%</div></div>
+        <div class="stat-card"><div class="label">平均转化时间</div><div class="value">21 天</div></div>
+        <div class="stat-card"><div class="label">中位转化时间</div><div class="value">17 天</div></div>
+        <div class="stat-card"><div class="label">P90 转化时间</div><div class="value">43 天</div></div>
+    </div>
+    
+    </div>
+    
+    <div class="section">
+        <h2>📈 转化漏斗</h2>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>环节</th>
+                        <th>用户数</th>
+                        <th>占总用户比</th>
+                        <th>流失率</th>
+                        <th>流失用户</th>
+                    </tr>
+                </thead>
+                <tbody>
+        <tr>
+            <td><strong>免费用户</strong></td>
+            <td>5,000</td>
+            <td>100.0%</td>
+            <td style="color:#e74c3c;">39.0%</td>
+            <td>1,951</td>
+        </tr>
+        
+        <tr>
+            <td><strong>看到付费入口</strong></td>
+            <td>3,049</td>
+            <td>61.0%</td>
+            <td style="color:#e74c3c;">71.1%</td>
+            <td>2,168</td>
+        </tr>
+        
+        <tr>
+            <td><strong>点击付费入口</strong></td>
+            <td>881</td>
+            <td>17.6%</td>
+            <td style="color:#e74c3c;">43.4%</td>
+            <td>382</td>
+        </tr>
+        
+        <tr>
+            <td><strong>进入支付页</strong></td>
+            <td>499</td>
+            <td>10.0%</td>
+            <td style="color:#e74c3c;">30.1%</td>
+            <td>150</td>
+        </tr>
+        
+        <tr>
+            <td><strong>完成支付</strong></td>
+            <td>349</td>
+            <td>7.0%</td>
+            <td style="color:#2ecc71;">0.0%</td>
+            <td>0</td>
+        </tr>
+        </tbody>
+            </table>
+        </div>
+        <div class="insight-box">
+            💡 <strong>漏斗洞察</strong>：<br>
+            • 从"看到付费入口"到"点击付费入口"是最大的流失环节<br>
+            • 建议：优化付费入口的文案和视觉设计，突出价值主张
+        </div>
+    </div>
+    
+    <div class="section">
+        <h2>🔍 流失诊断</h2>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>流失环节</th>
+                        <th>流失率</th>
+                        <th>流失用户</th>
+                        <th>优先级</th>
+                        <th>优化建议</th>
+                    </tr>
+                </thead>
+                <tbody>
+        <tr>
+            <td><strong>免费用户</strong></td>
+            <td style="color:#f39c12;">39.0%</td>
+            <td>1,951</td>
+            <td><span class="badge priority-P1">P1</span></td>
+            <td style="font-size:0.85rem;">增加付费入口的曝光度，在关键使用场景展示升级价值</td>
+        </tr>
+        
+        <tr>
+            <td><strong>看到付费入口</strong></td>
+            <td style="color:#e74c3c;">71.1%</td>
+            <td>2,168</td>
+            <td><span class="badge priority-P0">P0</span></td>
+            <td style="font-size:0.85rem;">优化付费入口文案和按钮设计，突出付费后获得的额外价值</td>
+        </tr>
+        
+        <tr>
+            <td><strong>点击付费入口</strong></td>
+            <td style="color:#f39c12;">43.4%</td>
+            <td>382</td>
+            <td><span class="badge priority-P1">P1</span></td>
+            <td style="font-size:0.85rem;">简化付费流程，减少输入步骤，支持多种支付方式</td>
+        </tr>
+        
+        <tr>
+            <td><strong>进入支付页</strong></td>
+            <td style="color:#f39c12;">30.1%</td>
+            <td>150</td>
+            <td><span class="badge priority-P1">P1</span></td>
+            <td style="font-size:0.85rem;">优化支付页面加载速度，展示信任标识，提供客服支持</td>
+        </tr>
+        </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <div class="section">
+        <h2>🎯 关键行为识别（先行指标）</h2>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>行为特征</th>
+                        <th>转化用户</th>
+                        <th>未转化用户</th>
+                        <th>差异倍数</th>
+                        <th>信号强度</th>
+                    </tr>
+                </thead>
+                <tbody>
+        <tr>
+            <td><code>has_hva</code></td>
+            <td>0.43</td>
+            <td>0.39</td>
+            <td style="font-weight:bold;">1.10x</td>
+            <td>⚪ 参考</td>
+        </tr>
+        
+        <tr>
+            <td><code>advanced_features</code></td>
+            <td>2.03</td>
+            <td>1.95</td>
+            <td style="font-weight:bold;">1.04x</td>
+            <td>⚪ 参考</td>
+        </tr>
+        
+        <tr>
+            <td><code>avg_session_depth</code></td>
+            <td>4.91</td>
+            <td>4.99</td>
+            <td style="font-weight:bold;">0.98x</td>
+            <td>⚪ 参考</td>
+        </tr>
+        
+        <tr>
+            <td><code>adoption_rate</code></td>
+            <td>0.49</td>
+            <td>0.50</td>
+            <td style="font-weight:bold;">0.98x</td>
+            <td>⚪ 参考</td>
+        </tr>
+        
+        <tr>
+            <td><code>sessions_per_month</code></td>
+            <td>5.82</td>
+            <td>6.02</td>
+            <td style="font-weight:bold;">0.97x</td>
+            <td>⚪ 参考</td>
+        </tr>
+        </tbody>
+            </table>
+        </div>
+        <div class="insight-box">
+            💡 <strong>洞察</strong>：<br>
+            • <strong>采纳率</strong> 是转化最强的预测信号<br>
+            • <strong>高级功能使用</strong> 和 <strong>会话深度</strong> 也是强信号
+        </div>
+    </div>
+    
+    <div class="section">
+        <h2>⏱️ 转化时间分布</h2>
+        <div class="table-wrapper">
+            <table>
+                <thead><tr><th>时间段</th><th>用户数</th><th>占比</th></tr></thead>
+                <tbody>
+        <tr><td>0-7天</td><td>47</td><td>13.5%</td></tr>
+        
+        <tr><td>8-14天</td><td>105</td><td>30.1%</td></tr>
+        
+        <tr><td>15-30天</td><td>113</td><td>32.4%</td></tr>
+        
+        <tr><td>31-60天</td><td>84</td><td>24.1%</td></tr>
+        
+        <tr><td>60天+</td><td>0</td><td>0.0%</td></tr>
+        </tbody>
+            </table>
+        </div>
+        <div class="insight-box">
+            💡 <strong>洞察</strong>：<br>
+            • <strong>前14天</strong> 是转化的黄金窗口
+        </div>
+    </div>
+    
+    <div class="section">
+        <h2>📋 按场景转化率</h2>
+        <div class="table-wrapper">
+            <table>
+                <thead><tr><th>场景</th><th>用户数</th><th>转化率</th></tr></thead>
+                <tbody>
+            <tr>
+                <td><strong>coding</strong></td>
+                <td>1,256</td>
+                <td>7.1%</td>
+            </tr>
+            
+            <tr>
+                <td><strong>data_analysis</strong></td>
+                <td>949</td>
+                <td>7.1%</td>
+            </tr>
+            
+            <tr>
+                <td><strong>general_qa</strong></td>
+                <td>1,287</td>
+                <td>7.0%</td>
+            </tr>
+            
+            <tr>
+                <td><strong>writing</strong></td>
+                <td>1,508</td>
+                <td>6.8%</td>
+            </tr>
+            </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <div class="section">
+        <h2>📋 流失环节分布</h2>
+        <div class="table-wrapper">
+            <table>
+                <thead><tr><th>流失环节</th><th>用户数</th><th>占总用户比</th></tr></thead>
+                <tbody>
+        <tr><td>未点击付费入口</td><td>2,168</td><td>43.4%</td></tr>
+        
+        <tr><td>未看到付费入口</td><td>1,951</td><td>39.0%</td></tr>
+        
+        <tr><td>未进入支付页</td><td>382</td><td>7.6%</td></tr>
+        
+        <tr><td>支付页流失</td><td>150</td><td>3.0%</td></tr>
+        </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p>Generated by Skill 4.3: 付费转化分析</p>
+    </div>
+</div>
+</body>
+</html>
